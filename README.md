@@ -130,7 +130,7 @@ INFO:     Application startup complete.
 
 3. Добавить две конечных точки (POST и GET) с запросами к новой таблице из пункта 2
 
-
+Добавлены endpointы: POST /training/gpu-energy и GET /training/gpu-energy
 
 4. Добавить в базу ArangoDB таблицу описание GPU.
 

@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field
 from datetime import datetime
 from typing import Optional, Dict, Any
+from datetime import datetime
 
 
 class LossRecord(BaseModel):
@@ -22,3 +23,10 @@ class Experiment(BaseModel):
         description="Гиперпараметры эксперимента (структура зависит от типа)",
         examples=[{"learning_rate": 0.0001, "epochs": 3, "batch_size": 16}],
     )
+
+#Задание 3
+class GpuEnergyRecord(BaseModel):
+    experiment_id: str
+    gpu_id: str
+    hour: datetime
+    energy: float
