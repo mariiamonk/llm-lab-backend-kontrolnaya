@@ -37,6 +37,14 @@ def init_arangodb() -> bool:
         except CollectionCreateError as e:
             return False
 
+    #Задание 4 - описание GPU
+    if not db.has_collection("gpus"):
+        try:
+            db.create_collection("gpus")
+            print("Создана коллекция gpus")
+        except CollectionCreateError as e:
+            return False
+
     # Edge-коллекция (рёбра графа)
     if not db.has_collection('forked_from'):
         try:

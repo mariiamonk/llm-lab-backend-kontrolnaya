@@ -126,7 +126,7 @@ INFO:     Application startup complete.
 
 2. Добавить в базу ClickHouse новую таблицу среднее потребление GPU в час.
 
-Создана таблица в init/clickhouse-init.sql --  llm_lab.gpu_avenergy_perhour
+Создана таблица в init/clickhouse-init.sql --  gpu_avenergy_perhour
 
 3. Добавить две конечных точки (POST и GET) с запросами к новой таблице из пункта 2
 
@@ -134,6 +134,10 @@ INFO:     Application startup complete.
 
 4. Добавить в базу ArangoDB таблицу описание GPU.
 
+Создана таблица в init/init_db_arango.py -- gpus
+
 5. Добавить две конечные точки (POST и GET) с запросами к новой таблице из пункта 4.
+
+
 
 6. В реализации конечной точки для ClickHouse добавить проверку по базе ArangoDB существование номера эксперимента
