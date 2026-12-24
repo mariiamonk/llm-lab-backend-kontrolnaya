@@ -30,3 +30,10 @@ class GpuEnergyRecord(BaseModel):
     gpu_id: str
     hour: datetime
     energy: float
+
+#Задание 5
+class GPU(BaseModel):
+    gpu_id: str
+    manufacturer: str
+    model: str
+    memory_gb: int
