@@ -117,3 +117,23 @@ INFO:     Started server process [8]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 ```
+
+
+Задание:  
+1. Добавить конечную точку с аналитическим запросом к таблице из ClickHouse среднее.
+
+Добавлена endpoint: GET /training/average-loss
+
+2. Добавить в базу ClickHouse новую таблицу среднее потребление GPU в час.
+
+Создана таблица в init/clickhouse-init.sql --  llm_lab.gpu_avenergy_perhour
+
+3. Добавить две конечных точки (POST и GET) с запросами к новой таблице из пункта 2
+
+
+
+4. Добавить в базу ArangoDB таблицу описание GPU.
+
+5. Добавить две конечные точки (POST и GET) с запросами к новой таблице из пункта 4.
+
+6. В реализации конечной точки для ClickHouse добавить проверку по базе ArangoDB существование номера эксперимента

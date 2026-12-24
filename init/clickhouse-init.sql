@@ -9,3 +9,14 @@ CREATE TABLE IF NOT EXISTS llm_lab.training_loss (
 -- Главный индекс: данные физически лежат отсортированными по (experiment_id, step).
 -- experiment_id первым — основной паттерн доступа: "все шаги для одного эксперимента".
 ORDER BY (experiment_id, step);
+
+
+-- Среднее потребление GPU за час
+CREATE TABLE IF NOT EXISTS llm_lab.gpu_avenergy_perhour (
+    experiment_id String,
+    gpu_id String,
+    hour DateTime,
+    energy Float32
+)
+ENGINE = MergeTree()
+ORDER BY (experiment_id, gpu_id, hour);
