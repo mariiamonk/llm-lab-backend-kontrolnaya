@@ -39,11 +39,14 @@ async def get_experiment_ids():
     return [{"experiment_id": row[0]} for row in result.result_rows]
 
 #Задание 1
-@router.get("/average-loss", summary="Получить среднее значение функции потерь")
-async def get_average_loss():
+@router.get("/experiments/{experiment_id}/average-loss", summary="Получить среднее значение функции потерь эксперемента")
+async def get_average_loss(experiment_id: str):
     """Среднее значение функции потерь."""
     client = get_clickhouse_client()
-    result = client.query("SELECT avgOrNull(loss) FROM training_loss")
+    result = client.query(
+        "SELECT avgOrNull(loss) FROM training_loss WHERE experiment_id = %(id)s",
+        parameters={"id": experiment_id},
+    )
     return {"average_loss": result.result_rows[0][0]}
 
 #Задание 3

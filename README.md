@@ -138,6 +138,6 @@ INFO:     Application startup complete.
 
 5. Добавить две конечные точки (POST и GET) с запросами к новой таблице из пункта 4.
 
-
+Добавлены endpointы: app/routers/gpus.py
 
 6. В реализации конечной точки для ClickHouse добавить проверку по базе ArangoDB существование номера эксперимента
